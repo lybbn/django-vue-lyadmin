@@ -240,7 +240,7 @@ docker-compose up -d --build
 如果端口冲突会造成启动docker失败情况
 ~~~
 
-## 其他说明
+## 其他说明(重要)！！！
 
 1、使用本项目记得要更改application-->settings-->SECRET_KEY
 ~~~bash
@@ -248,6 +248,10 @@ docker-compose up -d --build
 from django.core.management import utils
 utils.get_random_secret_key()
 获取生成的新SECRET_KEY替换原来的老KEY
+
+也可以在.env文件中配置 DJANGO_SECRET_KEY 为自定义的SECRET_KEY
+DJANGO_SECRET_KEY=your_secret_key 
+会覆盖settings.py中的SECRET_KEY
 ~~~
 
 ## lyadmin前端

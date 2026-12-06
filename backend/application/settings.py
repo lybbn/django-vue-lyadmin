@@ -29,7 +29,9 @@ from config import *
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-n=x1q3sl^3va9tb&ty$p1b+kob@eb%wh0bn&8yj&!bp05201314'
+# 生产环境可在 .env 中设置 DJANGO_SECRET_KEY 覆盖（python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())" 生成）；
+# 未设置时回退到此默认值，保证本地开发零配置可跑
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or 'django-insecure-n=x2q3sl^3va9tb&ty$p1b+kob@eb%wh0bn&8yj&!bp05201314'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = locals().get("DEBUG", True)
